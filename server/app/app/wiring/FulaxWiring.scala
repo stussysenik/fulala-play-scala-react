@@ -12,6 +12,8 @@ import play.api.{Configuration, Logging}
 import fulax.FulaxRuntime
 import fulax.db.Database
 import fulax.reactive.{PekkoInvalidationBus, SubscriptionEngine}
+import fulax.scheduler.CronScheduler
+import fulax.storage.{FileStore, LocalFileStore}
 
 /**
  * Glue between Play's DI and the Fulax core. Everything Fulax is built HERE
@@ -22,6 +24,8 @@ class FulaxWiring extends AbstractModule {
     bind(classOf[Database]).toProvider(classOf[DatabaseProvider]).asEagerSingleton()
     bind(classOf[FulaxRuntime]).toProvider(classOf[RuntimeProvider]).asEagerSingleton()
     bind(classOf[SubscriptionEngine]).toProvider(classOf[EngineProvider]).asEagerSingleton()
+    bind(classOf[FileStore]).toProvider(classOf[FileStoreProvider]).asEagerSingleton()
+    bind(classOf[CronScheduler]).toProvider(classOf[SchedulerProvider]).asEagerSingleton()
   }
 }
 
@@ -59,4 +63,27 @@ class EngineProvider @Inject() (runtime: FulaxRuntime)(using ec: ExecutionContex
     extends Provider[SubscriptionEngine] {
   private lazy val engine = new SubscriptionEngine(runtime)
   def get(): SubscriptionEngine = engine
+}
+
+@Singleton
+class FileStoreProvider @Inject() (config: Configuration) extends Provider[FileStore] {
+  private lazy val store =
+    new LocalFileStore(java.nio.file.Paths.get(config.get[String]("fulala.files.dir")))
+  def get(): FileStore = store
+}
+
+@Singleton
+class SchedulerProvider @Inject() (
+    runtime: FulaxRuntime,
+    system: ActorSystem,
+    lifecycle: ApplicationLifecycle
+)(using ec: ExecutionContext)
+    extends Provider[CronScheduler] {
+  private lazy val scheduler = {
+    val s = new CronScheduler(runtime, system.toTyped)
+    s.start(runtime.crons)
+    lifecycle.addStopHook(() => Future.successful(s.stop()))
+    s
+  }
+  def get(): CronScheduler = scheduler
 }

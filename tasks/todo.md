@@ -12,13 +12,13 @@ Spec: `docs/superpowers/specs/2026-06-10-fulala-platform-design.md`
 - [x] CI: scala tests + web tests on PRs
 
 ## Phase 1 — Fulax core
-- [ ] Schema DSL (hot columns + JSONB doc) + migrations
-- [ ] Function registry: query / mutation / action
-- [ ] Reactive engine: subscriptions, invalidation bus (Pekko), WS protocol
-- [ ] Auth: users, sessions, roles
-- [ ] File storage port (local dev)
-- [ ] Cron scheduler
-- [ ] ScalaTest coverage on engine
+- [x] Schema DSL (hot columns + JSONB doc) + migrations (declarative SchemaSync)
+- [x] Function registry: query / mutation / action
+- [x] Reactive engine: subscriptions, invalidation bus (Pekko), WS protocol
+- [x] Auth: users, sessions, roles (AuthModule: auth:login/me/logout)
+- [x] File storage port (local dev)
+- [x] Cron scheduler (Every / DailyAt, jobs call mutations)
+- [x] ScalaTest coverage on engine (54 tests: invalidation correctness, transactionality, lifecycle)
 
 ## Phase 2 — Client foundation
 - [ ] fulax-react: WS client, useQuery/useMutation/useAction, reconnect+resubscribe
@@ -50,4 +50,19 @@ Spec: `docs/superpowers/specs/2026-06-10-fulala-platform-design.md`
 - [ ] Performance pass
 
 ## Review
-(to be filled as phases complete)
+
+### Phases 0–1 (2026-06-10, branch feat/foundation)
+- Scaffold: sbt multi-module (core/modules/app), bun workspaces (3 packages + 3 app
+  stubs), docker-compose Postgres, CI (scala + web jobs). release.yml moved npm→bun
+  because npm can't resolve `workspace:*` deps.
+- Fulax core shipped and tested (54 ScalaTests + 6 vitests green):
+  hybrid document store (hot columns + JSONB, camelCase⇄snake_case at the SQL
+  boundary), declarative idempotent SchemaSync, query/mutation/action registry,
+  SubscriptionEngine (read-set tracking, identity-aware dedup, JSON-equality push
+  suppression), InvalidationBus (InProcess + Pekko event stream), WS protocol v1 +
+  Play edge (/fulax/ws, /fulax/call/:fn), AuthModule (bcrypt + opaque sessions),
+  LocalFileStore (traversal-rejecting), CronScheduler (Every/DailyAt; jobs are
+  mutations, so cron work is reactive for free).
+- Environment notes: no Docker/JDK on PATH on this machine — tests use zonky
+  embedded Postgres; JAVA_HOME must point at Homebrew openjdk@21. App boots and
+  serves /healthz with the database down (lazy Hikari init, 5s fail-fast).

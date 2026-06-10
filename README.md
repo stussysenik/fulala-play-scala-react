@@ -147,9 +147,18 @@ Every arrow above is the same primitive: mutation → invalidation → reactive 
 ## Development
 
 ```bash
-docker compose up -d          # PostgreSQL
-sbt server/run                # Play API + WS on :9000
-cd web && bun install && bun dev   # all apps via Vite, proxied to :9000
+docker compose up -d          # PostgreSQL 16
+sbt app/run                   # Play API + WS on :9000
+bun install                   # workspace deps (run at repo root)
+bun run --filter '@fulala/app-public' dev   # or app-menu / app-admin
+```
+
+Tests (no Docker needed — Scala tests boot an embedded Postgres):
+
+```bash
+sbt test                      # Fulax core + modules + app (ScalaTest)
+bun run test:web              # packages + apps (vitest)
+bun run typecheck:web         # tsc over the whole web workspace
 ```
 
 | URL | App |

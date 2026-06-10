@@ -21,12 +21,16 @@ final case class QueryResult(value: JsValue, readTables: Set[String])
  */
 final class FulaxRuntime(
     val db: Database,
-    modules: Seq[FulaxModule],
+    domainModules: Seq[FulaxModule],
     val bus: InvalidationBus
 )(using ec: ExecutionContext) {
 
+  // Core capabilities ship as ordinary modules — auth is always present.
+  private val modules: Seq[FulaxModule] = fulax.auth.AuthModule +: domainModules
+
   val schema: SchemaDef = SchemaDef(modules.flatMap(_.tables).toVector)
   val registry: FunctionRegistry = FunctionRegistry(modules.flatMap(_.functions))
+  val crons: Seq[fulax.scheduler.CronJob] = modules.flatMap(_.crons)
 
   /** Idempotent — safe (and intended) to run at every boot. */
   def initialize(): Unit = SchemaSync.ensure(db, schema)

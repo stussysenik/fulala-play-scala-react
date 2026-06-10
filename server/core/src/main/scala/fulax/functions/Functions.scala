@@ -61,6 +61,8 @@ trait FulaxModule {
   def name: String
   def tables: Seq[TableDef]
   def functions: Seq[FulaxFunction]
+  /** Recurring jobs this module needs (daily snapshots, FX refresh, …). */
+  def crons: Seq[fulax.scheduler.CronJob] = Seq.empty
 
   // Sugar so module code reads `query("listByCategory") { (ctx, args) => … }`.
   protected def query(fn: String)(handler: (QueryCtx, JsObject) => JsValue): QueryFn =
