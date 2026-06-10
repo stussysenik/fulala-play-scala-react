@@ -6,10 +6,10 @@ Spec: `docs/superpowers/specs/2026-06-10-fulala-platform-design.md`
 - [x] Design spec approved
 - [x] git init + private GitHub repo
 - [x] semantic-release + conventional commits + CI workflow
-- [ ] sbt multi-module scaffold (server/core, server/modules, server/app)
-- [ ] bun workspaces scaffold (web/packages, web/apps)
-- [ ] docker-compose PostgreSQL
-- [ ] CI: scala tests + web tests on PRs
+- [x] sbt multi-module scaffold (server/core, server/modules, server/app)
+- [x] bun workspaces scaffold (web/packages, web/apps)
+- [x] docker-compose PostgreSQL (tests use embedded Postgres — no Docker needed locally/CI)
+- [x] CI: scala tests + web tests on PRs
 
 ## Phase 1 — Fulax core
 - [ ] Schema DSL (hot columns + JSONB doc) + migrations

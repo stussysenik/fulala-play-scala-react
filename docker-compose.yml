@@ -1,0 +1,26 @@
+# Dev infrastructure. App processes (Play, Vite) run on the host;
+# only stateful services live in containers.
+#
+# Note: automated tests do NOT need this — they spin up embedded Postgres
+# binaries (zonky) so `sbt test` works on machines and CI runners without
+# a container runtime.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fulala-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-fulala}
+      POSTGRES_USER: ${POSTGRES_USER:-fulala}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fulala}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fulala} -d ${POSTGRES_DB:-fulala}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:

@@ -20,9 +20,14 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      # bun, not npm: the workspace uses workspace:* protocol deps,
+      # which npm cannot resolve. Node stays installed for semantic-release.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
       - name: Install release tooling
-        run: npm install --no-audit --no-fund
+        run: bun install --frozen-lockfile
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
+        run: bunx semantic-release

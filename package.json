@@ -7,10 +7,20 @@
     "type": "git",
     "url": "https://github.com/stussysenik/fulala-play-scala-react.git"
   },
+  "workspaces": [
+    "web/packages/*",
+    "web/apps/*"
+  ],
+  "scripts": {
+    "test:web": "vitest run",
+    "typecheck:web": "tsc -p tsconfig.web.json"
+  },
   "devDependencies": {
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/git": "^10.0.1",
     "conventional-changelog-conventionalcommits": "^9.1.0",
-    "semantic-release": "^24.2.0"
+    "semantic-release": "^24.2.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
   }
 }
