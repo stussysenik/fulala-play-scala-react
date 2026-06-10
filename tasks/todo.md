@@ -1,0 +1,53 @@
+# FULALA Platform — Build Plan
+
+Spec: `docs/superpowers/specs/2026-06-10-fulala-platform-design.md`
+
+## Phase 0 — Repo & tooling
+- [x] Design spec approved
+- [x] git init + private GitHub repo
+- [x] semantic-release + conventional commits + CI workflow
+- [ ] sbt multi-module scaffold (server/core, server/modules, server/app)
+- [ ] bun workspaces scaffold (web/packages, web/apps)
+- [ ] docker-compose PostgreSQL
+- [ ] CI: scala tests + web tests on PRs
+
+## Phase 1 — Fulax core
+- [ ] Schema DSL (hot columns + JSONB doc) + migrations
+- [ ] Function registry: query / mutation / action
+- [ ] Reactive engine: subscriptions, invalidation bus (Pekko), WS protocol
+- [ ] Auth: users, sessions, roles
+- [ ] File storage port (local dev)
+- [ ] Cron scheduler
+- [ ] ScalaTest coverage on engine
+
+## Phase 2 — Client foundation
+- [ ] fulax-react: WS client, useQuery/useMutation/useAction, reconnect+resubscribe
+- [ ] ui package: UnoCSS preset, tokens, mobile-first primitives
+- [ ] i18n package: CZ / EN / 中文 (port from source repos)
+
+## Phase 3 — Schema & module port (~20 tables)
+- [ ] menu (items incl. modifiers/tiers/allergens, categories)
+- [ ] orders + table sessions
+- [ ] tables, floor plans, QR codes
+- [ ] reservations
+- [ ] content: story, gallery, media, settings, themes, layouts, events
+- [ ] analytics + snapshots + archive + FX rates
+
+## Phase 4 — Apps (parallel)
+- [ ] apps/public — fulala.cz 1:1
+- [ ] apps/menu — menu.fulala.cz + TV routes 1:1
+- [ ] apps/admin — unified, mom-proof, functional slugs
+
+## Phase 5 — Payments & accounting
+- [ ] PaymentProvider port + Mock adapter (dev default)
+- [ ] Stripe adapter + webhooks
+- [ ] Comgate adapter
+- [ ] Accounting: ledger, expenses, VAT split, dashboards, CSV export
+
+## Phase 6 — Verification & polish
+- [ ] Playwright e2e: order→pay, admin editing, TV displays
+- [ ] Visual verification pass (mobile-first)
+- [ ] Performance pass
+
+## Review
+(to be filled as phases complete)

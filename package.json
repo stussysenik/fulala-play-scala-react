@@ -1,0 +1,16 @@
+{
+  "name": "fulala-platform",
+  "version": "0.0.0-development",
+  "private": true,
+  "description": "FULALA restaurant platform — Scala 3 / Play 3 + React + UnoCSS monolith with the Fulax reactive data core",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stussysenik/fulala-play-scala-react.git"
+  },
+  "devDependencies": {
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "conventional-changelog-conventionalcommits": "^9.1.0",
+    "semantic-release": "^24.2.0"
+  }
+}
