@@ -73,6 +73,10 @@ lazy val app = (project in file("server/app"))
     name := "fulala-app",
     libraryDependencies ++= Seq(
       guice,
+      // Play 3.0 ships Pekko 1.0; core uses 1.1 — every pekko artifact must
+      // agree on one version, so pin the stragglers Play brings in.
+      "org.apache.pekko" %% "pekko-serialization-jackson" % PekkoVersion,
+      "org.apache.pekko" %% "pekko-slf4j"                 % PekkoVersion,
       "org.scalatestplus.play" %% "scalatestplus-play" % "7.0.2" % Test
     ),
     // Play generates routes/twirl sources that trip strict unused warnings.

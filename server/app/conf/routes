@@ -1,4 +1,6 @@
 # FULALA routes. The web apps (public/menu/admin) talk to Fulax over
-# /fulax/ws (subscriptions) and /fulax/call (one-shot) — added in Phase 1.
+# /fulax/ws (subscriptions) and /fulax/call/:fn (one-shot).
 
-GET  /healthz   controllers.HealthController.healthz
+GET   /healthz          controllers.HealthController.healthz
+GET   /fulax/ws         controllers.FulaxController.ws
+POST  /fulax/call/:fn   controllers.FulaxController.call(fn: String)
