@@ -9,6 +9,9 @@
  * runs in the browser today and in Expo (React Native) later.
  */
 
+export * from "./client";
+export * from "./react";
+
 /** Wire-protocol revision shared with the Scala server. */
 export const FULAX_PROTOCOL_VERSION = 1;
 

@@ -21,17 +21,17 @@ Spec: `docs/superpowers/specs/2026-06-10-fulala-platform-design.md`
 - [x] ScalaTest coverage on engine (54 tests: invalidation correctness, transactionality, lifecycle)
 
 ## Phase 2 — Client foundation
-- [ ] fulax-react: WS client, useQuery/useMutation/useAction, reconnect+resubscribe
-- [ ] ui package: UnoCSS preset, tokens, mobile-first primitives
-- [ ] i18n package: CZ / EN / 中文 (port from source repos)
+- [x] fulax-react: WS client, useQuery/useMutation/useAction, reconnect+resubscribe
+- [x] ui package: UnoCSS preset, tokens, mobile-first primitives
+- [x] i18n package: CZ / EN / 中文 (port from source repos)
 
 ## Phase 3 — Schema & module port (~20 tables)
-- [ ] menu (items incl. modifiers/tiers/allergens, categories)
-- [ ] orders + table sessions
-- [ ] tables, floor plans, QR codes
-- [ ] reservations
-- [ ] content: story, gallery, media, settings, themes, layouts, events
-- [ ] analytics + snapshots + archive + FX rates
+- [x] menu (items incl. modifiers/tiers/allergens, categories)
+- [x] orders + table sessions
+- [x] tables, floor plans, QR codes
+- [x] reservations
+- [x] content: story, gallery, media, settings, themes, layouts, events
+- [x] analytics + snapshots + archive + FX rates
 
 ## Phase 4 — Apps (parallel)
 - [ ] apps/public — fulala.cz 1:1
