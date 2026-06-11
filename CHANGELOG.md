@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/stussysenik/fulala-play-scala-react/compare/v1.2.0...v1.3.0) (2026-06-11)
+
+### Features
+
+* **fulala:** implement phase 4 apps and backend module functions ([9d7b20a](https://github.com/stussysenik/fulala-play-scala-react/commit/9d7b20a0fd4856b07ff1948e93ea654637111cdc))
+
 ## [1.2.0](https://github.com/stussysenik/fulala-play-scala-react/compare/v1.1.0...v1.2.0) (2026-06-11)
 
 ### Features
