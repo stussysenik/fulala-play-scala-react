@@ -26,6 +26,10 @@ object MenuModule extends FulaxModule {
       val cats = ctx.db.query("menu_categories").collect()
       JsArray(cats.sortBy(c => (c \ "sortOrder").asOpt[Int].getOrElse(0)))
     },
+    query("listItems") { (ctx, _) =>
+      val items = ctx.db.query("menu_items").collect()
+      JsArray(items.sortBy(i => (i \ "sortOrder").asOpt[Int].getOrElse(0)))
+    },
     query("listByCategory") { (ctx, args) =>
       val categoryId = (args \ "categoryId").as[String]
       val items = ctx.db.query("menu_items").whereEq("categoryId", JsString(categoryId)).collect()

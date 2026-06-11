@@ -1,11 +1,12 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import UnoCSS from "unocss/vite";
 
 // Dev: Vite serves the SPA, Play (:9000) serves data — the proxy makes them
 // one origin so cookies and WebSockets behave exactly like production,
 // where Play serves these built assets itself.
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), UnoCSS()],
   server: {
     port: 5175,
     proxy: {

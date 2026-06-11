@@ -5,7 +5,7 @@ import puppeteer from 'puppeteer';
   const page = await browser.newPage();
   page.on('console', msg => console.log('PAGE LOG:', msg.text()));
   page.on('pageerror', err => console.log('PAGE ERROR:', err.toString()));
-  await page.goto('http://localhost:5174', { waitUntil: 'load' });
+  await page.goto('http://localhost:5175', { waitUntil: 'load' });
   await new Promise(r => setTimeout(r, 2000));
   const html = await page.content();
   console.log('HTML:', html);
