@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/stussysenik/fulala-play-scala-react/compare/v1.1.0...v1.2.0) (2026-06-11)
+
+### Features
+
+* **fulala:** complete phase 2 & 3 — client foundation, domain modules, and schema port ([e8cb169](https://github.com/stussysenik/fulala-play-scala-react/commit/e8cb169a92d4d7ff354e0ae971a60a4200f714f6))
+
 ## [1.1.0](https://github.com/stussysenik/fulala-play-scala-react/compare/v1.0.0...v1.1.0) (2026-06-10)
 
 ### Features
